@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JKK Karate School - Master the Art of Discipline</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #e63946;
+            --accent-dark: #c1121f;
+            --gold: #ffd700;
+            --text: #f1f1f1;
+            --text-muted: #a0a0a0;
+            --white: #ffffff;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,10,10,0.9) 0%, rgba(26,26,26,0.8) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%230a0a0a" width="1200" height="800"/><polygon fill="%231a1a1a" points="0,800 600,400 1200,800"/><polygon fill="%23e63946" opacity="0.1" points="0,0 600,400 0,800"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(230,57,70,0.1) 100%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            margin-left: 1rem;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid var(--accent);
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(230,57,70,0.2);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(230,57,70,0.2);
+        }
+
+        .value-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* Students Section */
+        .students-section {
+            background: var(--secondary);
+        }
+
+        .students-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            background: var(--primary);
+            border: 1px solid rgba(230,57,70,0.3);
+            border-radius: 5px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(230,57,70,0.3);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .btn-add {
+            background: var(--success);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+        }
+
+        .btn-add:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .students-table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid rgba(230,57,70,0.2);
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--primary);
+        }
+
+        .students-table th {
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .students-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+
+        .students-table tr:hover td {
+            background: rgba(230,57,70,0.05);
+        }
+
+        .belt-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .belt-white { background: #f5f5f5; color: #333; }
+        .belt-yellow { background: #ffd700; color: #333; }
+        .belt-orange { background: #ff8c00; color: white; }
+        .belt-green { background: #228b22; color: white; }
+        .belt-blue { background: #1e90ff; color: white; }
+        .belt-purple { background: #800080; color: white; }
+        .belt-brown { background: #8b4513; color: white; }
+        .belt-black { background: #1a1a1a; color: var(--gold); border: 1px solid var(--gold); }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn-edit { background: var(--warning); }
+        .btn-edit:hover { background: #e67e22; }
+        .btn-delete { background: var(--danger); }
+        .btn-delete:hover { background: #c0392b; }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .no-data i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--secondary);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            border: 1px solid rgba(230,57,70,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--primary);
+            border: 1px solid rgba(230,57,70,0.3);
+            border-radius: 5px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(230,57,70,0.3);
+        }
+
+        .form-group .error {
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .form-group .error.show {
+            display: block;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-save {
+            background: var(--success);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--text-muted);
+            flex: 1;
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: var(--secondary);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .gallery-overlay i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 5px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-top: 0.2rem;
+        }
+
+        .contact-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            background: var(--primary);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(230,57,70,0.2);
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .contact-form .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            margin-top: 1rem;
+        }
+
+        .contact-form .btn-submit:hover {
+            background: var(--accent-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            border-top: 2px solid var(--accent);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(230,57,70,0.2);
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 4000;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+
+        /* Animations on Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .students-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-buttons .btn {
+                margin: 0;
+                justify-content: center;
+            }
+        }
+
+        /* Stats Counter */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(230,57,70,0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(230,57,70,0.2);
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-fist-raised"></i>
+            JKK Karate School
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#students">Students</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> Premier Martial Arts Training
+            </div>
+            <h1>JKK Karate School</h1>
+            <p>Master the ancient art of Karate. Build discipline, strength, and character. Join our dojo and embark on a journey of self-discovery and martial excellence.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Join Now
+                </a>
+                <a href="#about" class="btn btn-secondary">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-title fade-in">
+            <h2>About Us</h2>
+            <p>Discover the legacy and philosophy behind JKK Karate School</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=800&h=600&fit=crop" alt="Karate Training" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22400%22><rect fill=%22%231a1a1a%22 width=%22800%22 height=%22400%22/><text fill=%22%23e63946%22 font-family=%22Orbitron%22 font-size=%2230%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>KARATE TRAINING</text></svg>'">
+            </div>
+            <div class="about-content fade-in">
+                <h3>Our Legacy of Excellence</h3>
+                <p>Founded in 2005, JKK Karate School has been a beacon of martial arts excellence for nearly two decades. Our name stands for "Jishin, Kyougi, Kassei" — Confidence, Competition, and Activity.</p>
+                <p>Under the guidance of Sensei Kenji Takahashi (5th Dan Black Belt), we have trained over 2,000 students, producing numerous national champions and fostering a community built on respect, discipline, and continuous improvement.</p>
+                <p>Our dojo follows the traditional Shotokan style while incorporating modern training methodologies to ensure our students receive the most comprehensive martial arts education.</p>
+
+                <div class="values-grid">
+                    <div class="value-card">
+                        <i class="fas fa-heart"></i>
+                        <h4>Respect</h4>
+                        <p>Reigi saho</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Discipline</h4>
+                        <p>Seishin tanren</p>
+                    </div>
+                    <div class="value-card">
+                        <i class="fas fa-mountain"></i>
+                        <h4>Perseverance</h4>
+                        <p>Nintai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar fade-in">
+            <div class="stat-item">
+                <h3 class="counter" data-target="18">0</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="2000">0</h3>
+                <p>Students Trained</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="45">0</h3>
+                <p>Black Belts</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="120">0</h3>
+                <p>Trophies Won</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section -->
+    <section class="section students-section" id="students">
+        <div class="section-title fade-in">
+            <h2>Student Management</h2>
+            <p>Manage student records, belt levels, and contact information</p>
+        </div>
+
+        <div class="students-controls fade-in">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search students by name or belt level...">
+            </div>
+            <button class="btn btn-add" onclick="openModal()">
+                <i class="fas fa-plus"></i> Add Student
+            </button>
+        </div>
+
+        <div class="students-table-container fade-in">
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Age</th>
+                        <th>Belt Level</th>
+                        <th>Contact Number</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody">
+                    <!-- Dynamic content -->
+                </tbody>
+            </table>
+            <div class="no-data" id="noData" style="display: none;">
+                <i class="fas fa-users-slash"></i>
+                <h3>No Students Found</h3>
+                <p>Add a new student or try a different search term</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <div class="section-title fade-in">
+            <h2>Gallery</h2>
+            <p>Moments from our dojo — training, events, and belt ceremonies</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Dynamic content -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-title fade-in">
+            <h2>Contact Us</h2>
+            <p>Get in touch to start your karate journey today</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>Visit Our Dojo</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>123 Martial Arts Way, Dojo District<br>Karate City, KC 50001</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>info@jkkkarateschool.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Training Hours</h4>
+                        <p>Mon - Fri: 6:00 AM - 9:00 PM<br>Sat - Sun: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form fade-in">
+                <h3>Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <input type="text" id="contactName" placeholder="Enter your name">
+                        <span class="error" id="contactNameError">Please enter your name</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone" placeholder="Enter your phone number">
+                        <span class="error" id="contactPhoneError">Please enter a valid phone number</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <input type="text" id="contactMessage" placeholder="Your message" style="padding: 0.8rem 1rem; height: auto;">
+                        <span class="error" id="contactMessageError">Please enter a message</span>
+                    </div>
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-fist-raised"></i>
+                JKK Karate School
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="footer-text">© 2024 JKK Karate School. All rights reserved. | Built with discipline and dedication.</p>
+        </div>
+    </footer>
+
+    <!-- Student Modal -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Student</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="studentForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" placeholder="Enter full name">
+                    <span class="error" id="nameError">Name is required</span>
+                </div>
+                <div class="form-group">
+                    <label for="studentAge">Age</label>
+                    <input type="number" id="studentAge" placeholder="Enter age" min="4" max="100">
+                    <span class="error" id="ageError">Valid age is required (4-100)</span>
+                </div>
+                <div class="form-group">
+                    <label for="studentBelt">Belt Level</label>
+                    <select id="studentBelt">
+                        <option value="">Select Belt Level</option>
+                        <option value="White">White Belt</option>
+                        <option value="Yellow">Yellow Belt</option>
+                        <option value="Orange">Orange Belt</option>
+                        <option value="Green">Green Belt</option>
+                        <option value="Blue">Blue Belt</option>
+                        <option value="Purple">Purple Belt</option>
+                        <option value="Brown">Brown Belt</option>
+                        <option value="Black">Black Belt</option>
+                    </select>
+                    <span class="error" id="beltError">Please select a belt level</span>
+                </div>
+                <div class="form-group">
+                    <label for="studentContact">Contact Number</label>
+                    <input type="tel" id="studentContact" placeholder="Enter phone number">
+                    <span class="error" id="contactError">Valid phone number is required</span>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-save">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button type="button" class="btn btn-cancel" onclick="closeModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img src="" alt="Gallery Image" id="lightboxImg">
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operation successful</span>
+    </div>
+
+    <script>
+        // ==================== DATA MANAGEMENT ====================
+        let students = JSON.parse(localStorage.getItem('jkk_students')) || [
+            { id: 'JKK001', name: 'Alex Johnson', age: 12, belt: 'Yellow', contact: '+1 (555) 0101' },
+            { id: 'JKK002', name: 'Maria Garcia', age: 15, belt: 'Green', contact: '+1 (555) 0102' },
+            { id: 'JKK003', name: 'James Wilson', age: 10, belt: 'White', contact: '+1 (555) 0103' },
+            { id: 'JKK004', name: 'Sophie Chen', age: 18, belt: 'Brown', contact: '+1 (555) 0104' },
+            { id: 'JKK005', name: 'David Kim', age: 22, belt: 'Black', contact: '+1 (555) 0105' },
+            { id: 'JKK006', name: 'Emma Thompson', age: 14, belt: 'Orange', contact: '+1 (555) 0106' }
+        ];
+
+        const galleryImages = [
+            { src: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&h=450&fit=crop', title: 'Morning Training', desc: 'Daily kata practice session' },
+            { src: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=450&fit=crop', title: 'Sparring Session', desc: 'Advanced kumite training' },
+            { src: 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=600&h=450&fit=crop', title: 'Belt Ceremony', desc: 'Spring 2024 grading ceremony' },
+            { src: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=450&fit=crop', title: 'Youth Class', desc: 'Junior students basics training' },
+            { src: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=450&fit=crop', title: 'Weapons Training', desc: 'Bo staff technique practice' },
+            { src: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=450&fit=crop', title: 'Competition Team', desc: 'Regional tournament preparation' }
+        ];
+
+        // ==================== STUDENT CRUD OPERATIONS ====================
+        function saveStudents() {
+            localStorage.setItem('jkk_students', JSON.stringify(students));
+        }
+
+        function generateId() {
+            const maxId = students.reduce((max, s) => {
+                const num = parseInt(s.id.replace('JKK', ''));
+                return num > max ? num : max;
+            }, 0);
+            return `JKK${String(maxId + 1).padStart(3, '0')}`;
+        }
+
+        function getBeltClass(belt) {
+            const classes = {
+                'White': 'belt-white',
+                'Yellow': 'belt-yellow',
+                'Orange': 'belt-orange',
+                'Green': 'belt-green',
+                'Blue': 'belt-blue',
+                'Purple': 'belt-purple',
+                'Brown': 'belt-brown',
+                'Black': 'belt-black'
+            };
+            return classes[belt] || 'belt-white';
+        }
+
+        function renderStudents(data = students) {
+            const tbody = document.getElementById('studentsTableBody');
+            const noData = document.getElementById('noData');
+            const table = document.querySelector('.students-table');
+
+            if (data.length === 0) {
+                tbody.innerHTML = '';
+                noData.style.display = 'block';
+                table.style.display = 'none';
+                return;
+            }
+
+            noData.style.display = 'none';
+            table.style.display = 'table';
+
+            tbody.innerHTML = data.map(student => `
+                <tr>
+                    <td><strong>${student.id}</strong></td>
+                    <td>${student.name}</td>
+                    <td>${student.age}</td>
+                    <td><span class="belt-badge ${getBeltClass(student.belt)}">${student.belt} Belt</span></td>
+                    <td>${student.contact}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon btn-edit" onclick="editStudent('${student.id}')" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteStudent('${student.id}')" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openModal(editMode = false) {
+            const modal = document.getElementById('studentModal');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('studentForm');
+
+            if (!editMode) {
+                title.textContent = 'Add Student';
+                form.reset();
+                document.getElementById('editId').value = '';
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('studentModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            document.querySelectorAll('.error').forEach(e => e.classList.remove('show'));
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const name = document.getElementById('studentName').value.trim();
+            const age = parseInt(document.getElementById('studentAge').value);
+            const belt = document.getElementById('studentBelt').value;
+            const contact = document.getElementById('studentContact').value.trim();
+
+            if (!name) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('nameError').classList.remove('show');
+            }
+
+            if (!age || age < 4 || age > 100) {
+                document.getElementById('ageError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('ageError').classList.remove('show');
+            }
+
+            if (!belt) {
+                document.getElementById('beltError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('beltError').classList.remove('show');
+            }
+
+            if (!contact || contact.length < 10) {
+                document.getElementById('contactError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('contactError').classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!validateForm()) return;
+
+            const editId = document.getElementById('editId').value;
+            const studentData = {
+                id: editId || generateId(),
+                name: document.getElementById('studentName').value.trim(),
+                age: parseInt(document.getElementById('studentAge').value),
+                belt: document.getElementById('studentBelt').value,
+                contact: document.getElementById('studentContact').value.trim()
+            };
+
+            if (editId) {
+                const index = students.findIndex(s => s.id === editId);
+                if (index !== -1) {
+                    students[index] = studentData;
+                    showToast('Student updated successfully!', 'success');
+                }
+            } else {
+                students.push(studentData);
+                showToast('Student added successfully!', 'success');
+            }
+
+            saveStudents();
+            renderStudents();
+            closeModal();
+        });
+
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+
+            document.getElementById('editId').value = student.id;
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('studentAge').value = student.age;
+            document.getElementById('studentBelt').value = student.belt;
+            document.getElementById('studentContact').value = student.contact;
+            document.getElementById('modalTitle').textContent = 'Edit Student';
+
+            openModal(true);
+        }
+
+        function deleteStudent(id) {
+            if (confirm('Are you sure you want to delete this student record?')) {
+                students = students.filter(s => s.id !== id);
+                saveStudents();
+                renderStudents();
+                showToast('Student deleted successfully!', 'success');
+            }
+        }
+
+        // ==================== SEARCH ====================
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const filtered = students.filter(s => 
+                s.name.toLowerCase().includes(query) || 
+                s.belt.toLowerCase().includes(query) ||
+                s.id.toLowerCase().includes(query)
+            );
+            renderStudents(filtered);
+        });
+
+        // ==================== GALLERY ====================
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = galleryImages.map((img, index) => `
+                <div class="gallery-item fade-in" onclick="openLightbox(${index})" style="animation-delay: ${index * 0.1}s">
+                    <img src="${img.src}" alt="${img.title}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                        <h4>${img.title}</h4>
+                        <p>${img.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLightbox(index) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            img.src = galleryImages[index].src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== CONTACT FORM ====================
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            let isValid = true;
+
+            if (!name) {
+                document.getElementById('contactNameError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('contactNameError').classList.remove('show');
+            }
+
+            if (!phone || phone.length < 10) {
+                document.getElementById('contactPhoneError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('contactPhoneError').classList.remove('show');
+            }
+
+            if (!message) {
+                document.getElementById('contactMessageError').classList.add('show');
+                isValid = false;
+            } else {
+                document.getElementById('contactMessageError').classList.remove('show');
+            }
+
+            if (isValid) {
+                showToast('Message sent successfully! We will contact you soon.', 'success');
+                this.reset();
+            }
+        });
+
+        // ==================== UI UTILITIES ====================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Active Navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Navbar background
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Counter animation
+                    if (entry.target.querySelector('.counter')) {
+                        entry.target.querySelectorAll('.counter').forEach(counter => {
+                            const target = parseInt(counter.getAttribute('data-target'));
+                            const duration = 2000;
+                            const increment = target / (duration / 16);
+                            let current = 0;
+
+                            const updateCounter = () => {
+                                current += increment;
+                                if (current < target) {
+                                    counter.textContent = Math.floor(current);
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.textContent = target;
+                                }
+                            };
+                            updateCounter();
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Close modals on outside click
+        document.getElementById('studentModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeLightbox();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeLightbox();
+            }
+        });
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStudents();
+            renderGallery();
+        });
+    </script>
+</body>
+</html>
